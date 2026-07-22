@@ -1,5 +1,4 @@
 const db = require('../models');
-const { get } = require('../routes/api');
 
 async function getAllKomik(req, res) {
     try {
@@ -50,6 +49,7 @@ async function updateKomik(req, res) {
         komik.description = description;
         komik.author = author;
         await komik.save();
+        res.json(komik);
     } catch (err) {
         console.error('error updating komik', err.message);
         res.status(500).json({error: 'failed to update komik'})
