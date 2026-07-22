@@ -1,5 +1,5 @@
 const db = require('../models');
-const { get } = require('../routes/komikRoutes');
+const { get } = require('../routes/api');
 
 async function getAllKomik(req, res) {
     try {
